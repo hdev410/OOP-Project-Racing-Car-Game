@@ -9,3 +9,14 @@ C:\Users\DELL\source\repos\Test\Test\obj\Debug\Test.exe
 C:\Users\DELL\source\repos\Test\Test\obj\Debug\Test.pdb
 C:\Users\DELL\source\repos\Test\Test\obj\Debug\Test.Form1.resources
 C:\Users\DELL\source\repos\Test\Test\obj\Debug\Test.Gameplay.resources
+C:\Users\DELL\Videos\OOP-project\Test\Test\bin\Debug\Test.exe.config
+C:\Users\DELL\Videos\OOP-project\Test\Test\bin\Debug\Test.exe
+C:\Users\DELL\Videos\OOP-project\Test\Test\bin\Debug\Test.pdb
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.csproj.AssemblyReference.cache
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.Form1.resources
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.Gameplay.resources
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.Properties.Resources.resources
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.csproj.GenerateResource.cache
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.exe
+C:\Users\DELL\Videos\OOP-project\Test\Test\obj\Debug\Test.pdb

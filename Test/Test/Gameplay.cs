@@ -15,11 +15,18 @@ using static System.Windows.Forms.LinkLabel;
 using System.Runtime.InteropServices;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar;
-
+using System.Media;
 namespace Test
 {
     public partial class Gameplay : Form
     {
+        SoundPlayer freeze;
+        SoundPlayer luckytime;
+        SoundPlayer Teleport;
+        SoundPlayer MusicInGame;
+        SoundPlayer click;
+        SoundPlayer selected;
+        bool bg = false;
         [DllImport("Gdi32.dll", EntryPoint = "CreateRoundRectRgn")]
         private static extern IntPtr CreateRoundRectRgn
            (
@@ -31,10 +38,16 @@ namespace Test
         int nHeightEllipse
 
            );
+
+        
         public Gameplay()
         {
             InitializeComponent();// Everything UI(make box or make panel,... )in here (details of code go to Gameplay.Designer.cs)
-
+            // set up the media player
+            MXP.URL = @"MusicInGame.wav";
+            MXP.settings.playCount = 9999; // repeating the music when it ends
+            MXP.Ctlcontrols.stop();
+            MXP.Visible = false;
         }
         public class Player : Gameplay
         {
@@ -59,6 +72,7 @@ namespace Test
             }
 
         }
+        
         public class Player1
         {
             
@@ -107,15 +121,7 @@ namespace Test
         public class carA1 : Player
         {
 
-            static public void Invisible(PictureBox carcrash, PictureBox obtacle)
-            {
-
-                if (carcrash.Bounds.IntersectsWith(obtacle.Bounds))
-                {
-                    obtacle.Left = 3000;
-                }
-
-            }
+            
            
         }
         public class carA3 : Player
@@ -126,6 +132,21 @@ namespace Test
             }
         }
 
+        public void Invisible(PictureBox carcrash, PictureBox obtacle)
+        {
+
+            if (carcrash.Bounds.IntersectsWith(obtacle.Bounds))
+            {
+                chooseyourcar.Controls.Remove(teleEffect);
+                this.Controls.Add(teleEffect);
+                teleEffect.Visible = true;
+                Teleport = new SoundPlayer(@"TeleSound.wav");
+                Teleport.Play();
+                teleEffect.Location = carcrash.Location;
+                obtacle.Left = 3000;
+            }
+
+        }
         bool IsA1, IsA2, IsA3;
         
         public void timer1_Tick(object sender, EventArgs e)
@@ -137,18 +158,6 @@ namespace Test
             Player2.mana2 = Mana2;
             Player2.power2 = Power2;
 
-            if (IsA1 == false)
-            {
-                A1.Left = 2000;
-            }
-            if (IsA2 == false)
-            {
-                A2.Left = 2000;
-            }
-            if (IsA3 == false)
-            {
-                A3.Left = 2000;
-            }
             Player.score++;
             Score.Text = "Score : " + Player.score;
 
@@ -166,7 +175,7 @@ namespace Test
             if (Player1.avartar1 == A3)
             {
                 Player1.Player1Move(A3);
-                Frezee1(Player1.mana1, Player1.power1);
+                Freeze1(Player1.mana1, Player1.power1);
             }
             
 
@@ -184,7 +193,7 @@ namespace Test
             if (Player2.avartar2 == A3||Player.is1player==true&&IsA3==true)
             {
                 Player2.Player2Move(A3);
-                Frezee2(Player2.mana2, Player2.power2);
+                Freeze2(Player2.mana2, Player2.power2);
             }
             
             Track(obj1);
@@ -218,6 +227,25 @@ namespace Test
             Player.Level();
            
         }
+        void checkAcar()
+        {
+            if (IsA1 == false)
+            {
+                A1.Left = 2000;
+                A1.Enabled = false;
+
+            }
+            if (IsA2 == false)
+            {
+                A2.Left = 2000;
+                A2.Enabled = false;
+            }
+            if (IsA3 == false)
+            {
+                A3.Left = 2000;
+                A3.Enabled = false;
+            }
+        }
         //increase fuel after the power time is gone
         public void increaseMana(PictureBox power, PictureBox mana)
         {
@@ -236,17 +264,24 @@ namespace Test
         }
 
         //Power and skill
-        void Frezee2(PictureBox mana, PictureBox power)
+        void Freeze2(PictureBox mana, PictureBox power)
         {
-            int speedfrezee = 5;
+            int speedfreeze= 5;
             if (Player2.isPower2== true && power.Width > 0)
             {
                 power.Width--;
-
-                speedtrack = speedfrezee;
-                Player1.Player1speed = speedfrezee;
+                
+                Main.Controls.Remove(freezeEffect);
+                this.Controls.Add(freezeEffect);
+                freezeEffect.Visible = true;
+                Player2.Player2speed = 25;
+                if (Player.is1player == true) speedtrack = speedfreeze;
+                Player1.Player1speed = speedfreeze;
+                
                 if (power.Width == 0)
                 {
+                    Player2.Player2speed = 15;
+                    this.Controls.Remove(freezeEffect);
                     speedtrack = 10;
                     Player2.isPower2 = false;
                     Player1.Player1speed = 15;
@@ -255,17 +290,23 @@ namespace Test
                 increaseMana(power, mana);
           
         }
-        void Frezee1(PictureBox mana, PictureBox power)
+        void Freeze1(PictureBox mana, PictureBox power)
         {
-            int speedfrezee = 5;
+            int speedfreeze = 5;
             if (Player1.isPower1 == true && power.Width > 0)
             {
                 power.Width--;
 
-                speedtrack = speedfrezee;
-                Player2.Player2speed = speedfrezee;
+                Main.Controls.Remove(freezeEffect);
+                this.Controls.Add(freezeEffect);
+                freezeEffect.Visible = true;
+                Player1.Player1speed = 25;
+                if (Player.is1player == true) speedtrack = speedfreeze;
+                Player2.Player2speed = speedfreeze;
                 if (power.Width == 0)
                 {
+                    Player1.Player1speed = 15;
+                    this.Controls.Remove(freezeEffect);
                     speedtrack = 10;
                     Player1.isPower1 = false;
                     Player2.Player2speed= 15;
@@ -279,15 +320,21 @@ namespace Test
             if (Player1.isPower1 == true && power.Width > 0)
             {
                 power.Width--;
-                carA1.Invisible(avartar, obj1);
-                carA1.Invisible(avartar, obj2);
-                carA1.Invisible(avartar, obj3);
+                Invisible(avartar, obj1);
+                Invisible(avartar, obj2);
+                Invisible(avartar, obj3);
                 Random random = new Random();
                 
                 if (avartar.Bounds.IntersectsWith(Player2.avartar2.Bounds))
                 {
+                    chooseyourcar.Controls.Remove(teleEffect);
+                    this.Controls.Add(teleEffect);
+                    teleEffect.Visible = true;
+                    Teleport = new SoundPlayer(@"TeleSound.wav");
+                    Teleport.Play();
                     Player2.avartar2.Left = random.Next(300,800);
                     Player2.avartar2.Top = random.Next(100,600);
+                    teleEffect.Location = Player2.avartar2.Location;
                 }
                 if (power.Width == 0)
                 {
@@ -304,15 +351,21 @@ namespace Test
             if (Player2.isPower2 == true && power.Width > 0)
             {
                 power.Width--;
-                carA1.Invisible(avartar, obj1);
-                carA1.Invisible(avartar, obj2);
-                carA1.Invisible(avartar, obj3);
+                Invisible(avartar, obj1);
+                Invisible(avartar, obj2);
+                Invisible(avartar, obj3);
                 Random random = new Random();
 
                 if (avartar.Bounds.IntersectsWith(Player1.avartar1.Bounds))
                 {
+                    chooseyourcar.Controls.Remove(teleEffect);
+                    this.Controls.Add(teleEffect);
+                    teleEffect.Visible = true;
+                    Teleport = new SoundPlayer(@"TeleSound.wav");
+                    Teleport.Play();
                     Player1.avartar1.Left = random.Next(300, 800);
                     Player1.avartar1.Top = random.Next(100, 600);
+                    teleEffect.Location = Player1.avartar1.Location;
                 }
                 if (power.Width == 0)
                 {
@@ -331,11 +384,14 @@ namespace Test
             if (avt.Bounds.IntersectsWith(Luckybox.Bounds))
             {
                 isPower3 = true;
-
+                luckytime = new SoundPlayer(@"LuckySound.wav");
+                luckytime.Play();
                 Luckybox.Top = -1000;
             }
             if (avt.Bounds.IntersectsWith(Luckybox2.Bounds))
             {
+                luckytime = new SoundPlayer(@"LuckySound.wav");
+                luckytime.Play();
                 isPower4 = true;
                 Luckybox2.Top = -1000;
             }
@@ -345,11 +401,11 @@ namespace Test
             Track(Luckybox2);
             if (isPower3 == true&&Player1.avartar1==A2)
             {
-                Frezee1(Player1.mana1,Player1.power1);
+                Freeze1(Player1.mana1,Player1.power1);
             }
             if (isPower3 == true && Player2.avartar2 == A2)
             {
-                Frezee2(Player2.mana2, Player2.power2);
+                Freeze2(Player2.mana2, Player2.power2);
             }
             if (isPower4 == true&& Player1.avartar1 == A2)
             {
@@ -419,39 +475,64 @@ namespace Test
          A2.Height, 500, 500));
             A3.Region = Region.FromHrgn(CreateRoundRectRgn(0, 0, A3.Width,
         A3.Height, 500, 500));
+            teleEffect.Region = Region.FromHrgn(CreateRoundRectRgn(0, 0, teleEffect.Width,
+       teleEffect.Height, 500, 500));
+            Luckybox.Region = Region.FromHrgn(CreateRoundRectRgn(0, 0, Luckybox.Width,
+       Luckybox.Height, 500, 500));
+            Luckybox2.Region = Region.FromHrgn(CreateRoundRectRgn(0, 0, Luckybox2.Width,
+      Luckybox2.Height, 500, 500));
         }
 
        
         //Every key press
-        int count = 0;
-        bool clickA1, clickA2, clickA3;
+       
+        bool clickA1=false, clickA2=false, clickA3=false;
         private void Gameplay_KeyPress(object sender, KeyPressEventArgs e)
         {
             //Power
-            if (e.KeyChar == 'q')
+            if (e.KeyChar == 'q'&&isgamestart)
             {
                 Player1.isPower1 = true;
+                if (Power1.Width == 150 && IsA3||Power1.Width==150&&IsA2&&isPower3)
+                {
+                    freeze = new SoundPlayer(@"FreezeSound.wav");
+                    freeze.Play();
+
+                }
+               
             }
 
-            if (e.KeyChar == '/')
+            if (e.KeyChar == '/'&&isgamestart)
             {
                 Player2.isPower2 = true;
+                if (Power2.Width==150&&IsA3 || Power1.Width == 150 && IsA2 && isPower3)
+                {
+                    freeze = new SoundPlayer(@"FreezeSound.wav");
+                    freeze.Play();
+                   
+                }
+                
             }
             
             //Selection
             if (e.KeyChar == 'd' && Select.Location.X < 608)
             {
+                click = new SoundPlayer(@"click.wav");
+                click.Play();
                 Select.Left += 100;
             }
             if (e.KeyChar == 'a' && Select.Location.X > 408)
             {
+                click = new SoundPlayer(@"click.wav");
+                click.Play();
                 Select.Left -= 100;
             }
 
           
             if (e.KeyChar == 'v' && Select.Location.X == 408 && clickA1 == false)
             {
-
+                selected = new SoundPlayer(@"Selected.wav");
+                selected.Play();    
                 IsA1 = true;
                 clickA1= true;
                 this.Controls.Add(A1);
@@ -465,19 +546,20 @@ namespace Test
                     A2.Left = 2000;
                     Select.Visible = false;
                     chooseyourcar.Left = 2000;
+                    clickA2 = true;
+                    clickA3 = true;
                     Startbutton.Visible = true;
-
+                    
                 }
 
                 //2player
-                if (Player.is2player == true && count < 2)
+                if (Player.is2player == true )
                 {
                     Selected.Location = Select.Location;
                     
                     Selected.Visible = true;
                     
-                    count++;
-                    if (count == 1)
+                    if (clickA2==false&&clickA3==false)
                     {
 
                         Player1.avartar1 = A1;
@@ -511,6 +593,7 @@ namespace Test
                             A1.Location = A3.Location;
                             A3.Location = temp.Location;
                         }
+                        checkAcar();
                         Startbutton.Visible = true;
                     }
                 }
@@ -520,6 +603,8 @@ namespace Test
             
             if (e.KeyChar == 'v' && Select.Location.X == 508&&clickA2==false)
             {
+                selected = new SoundPlayer(@"Selected.wav");
+                selected.Play();
                 IsA2 = true;
                 clickA2 = true;
                 this.Controls.Add(A2);
@@ -531,20 +616,22 @@ namespace Test
                     A2.BringToFront();
                     A1.Left = 2000;
                     A3.Left = 2000;
+                    clickA3 = true;
+                    clickA1 = true;
                     Select.Visible = false;
                     chooseyourcar.Left = 2000;
                     Startbutton.Visible = true;
                 }
 
                 //2player
-                if (Player.is2player == true && count < 2)
+                if (Player.is2player == true )
                 {
 
                     Selected.Location = Select.Location;
                     
                     Selected.Visible = true;
-                    count++;
-                    if (count == 1)
+                    
+                    if (clickA1==false&&clickA3==false)
                     {
 
                         Player1.avartar1 = A2;
@@ -570,6 +657,7 @@ namespace Test
                             A2.Location = A3.Location;
                             A3.Location = temp.Location;
                         }
+                        checkAcar();
                         Startbutton.Visible = true;
                     }
 
@@ -579,6 +667,8 @@ namespace Test
 
             if (e.KeyChar == 'v' && Select.Location.X == 608&&clickA3 == false)
             {
+                selected = new SoundPlayer(@"Selected.wav");
+                selected.Play();
                 IsA3 = true;
                 clickA3= true;
                 this.Controls.Add(A3);
@@ -590,21 +680,23 @@ namespace Test
                     A3.BringToFront() ;
                     A1.Left = 2000;
                     A2.Left = 2000;
+                    clickA1= true;
+                    clickA2 = true;
                     Select.Visible = false;
                     chooseyourcar.Left=2000;
                     Startbutton.Visible = true;
                 }
 
                 //2player
-                if (Player.is2player == true && count < 2)
+                if (Player.is2player == true )
                 {
 
                     Selected.Location = Select.Location;
                     
                     Selected.Visible = true;
-                    count++;
+                    
 
-                    if (count == 1)
+                    if (clickA2==false&&clickA1==false)
                     {
 
                         Player1.avartar1=A3;
@@ -622,6 +714,7 @@ namespace Test
                         A2.BringToFront();
                         A3.BringToFront();
                         chooseyourcar.Left = 2000;
+                        checkAcar();
                         Startbutton.Visible = true;
                     }
                 }
@@ -635,7 +728,7 @@ namespace Test
 
             if (carcrash.Bounds.IntersectsWith(obtacle.Bounds))
             {
-
+                MXP.Ctlcontrols.stop();
                 if (carcrash == Player1.avartar1)
                 {
                     playerwintext.Text = "Player2 WIN";
@@ -647,6 +740,12 @@ namespace Test
                 if (Player.is2player == true)
                 {
                     playerwintext.Visible = true;
+                }
+                if (Player.is1player == true)
+                {
+
+                    Youlose.Text = "You lose";
+                    Youlose.Visible= true;
                 }
                 Resumebutton.Enabled = true;
 
@@ -669,12 +768,17 @@ namespace Test
         //Reset all the present position to default position and some logic
         void Resetgame()
         {
+            teleEffect.Visible= false;
+            freezeEffect.Visible= false;
             isgameover = false;
+            Player1.avartar1 = new PictureBox();
+            Player2.avartar2 = new PictureBox();
             Player1.mana1.Width = 0;
             Player2.mana2.Width = 0;
             Player1.power1.Width = 150;
             Player2.power2.Width = 150;
             Player.score = 0;
+            speedtrack = 10;
             Player1.Player1speed = 15;
             Player2.Player2speed = 15;
             ExitToMain.Enabled = true;
@@ -682,8 +786,10 @@ namespace Test
             IsA1 = false;
             IsA2 = false;
             IsA3 = false;
+            A1.Enabled = true;
+            A2.Enabled = true;
+            A3.Enabled = true;
             clickA1 = false; clickA2 = false; clickA3 = false;
-            count = 0;
             Luckybox.Left = 509; Luckybox.Top = -200;
             Luckybox2.Left = 805; Luckybox2.Top = -100;
             obj1.Left = 359; obj1.Top = -150; obj2.Left = 783; obj2.Top = -300; obj3.Left = 587; obj3.Top = -200;
@@ -692,11 +798,14 @@ namespace Test
             Player1.isPower1 = false;
             Player2.isPower2 = false;
             Game_Time.Enabled = false;
+            isgamestart= false; 
+            Youlose.Visible = false;
         }
 
         //every button click
         private void Resumebutton_Click(object sender, EventArgs e)
         {
+           
             if (isgameover == true)
             {
 
@@ -710,18 +819,32 @@ namespace Test
                 ResumeTable.BringToFront();
             }
         }
-
+        bool isgamestart;
         private void Startbutton_Click(object sender, EventArgs e)
         {
+            click = new SoundPlayer(@"click.wav");
+            click.Play();
+            isgamestart = true;
             Game_Time.Enabled = true;
             Startbutton.Visible = false;
             ResumeTable.Enabled = true;
             ExitToMain.Enabled = false;
-            Main.Enabled = false;
             this.Focus();
+            MusicInGame = new SoundPlayer(@"MusicInGame.wav");
+            MusicInGame.PlayLooping();
+            MXP.Ctlcontrols.stop();
+            bg =true;
+            if (bg == true)
+            {
+                MusicInGame.Stop();
+                bg = false;
+            }
+            MXP.Ctlcontrols.play();
         }
         private void Continue_Click(object sender, EventArgs e)
         {
+            click = new SoundPlayer(@"click.wav");
+            click.Play();
             Game_Time.Start();
             ResumeTable.Visible = false;
         }
@@ -729,6 +852,9 @@ namespace Test
         //Exit game_time screen and go to chooseyourcar screen
         private void Exit_Click(object sender, EventArgs e)
         {
+            click = new SoundPlayer(@"click.wav");
+            click.Play();
+            MXP.Ctlcontrols.stop();
             Resetgame();
             // Hide the resume table
             ResumeTable.Visible = false;
@@ -765,23 +891,28 @@ namespace Test
         //Exit screen chooseyourcar to main screen
         private void ExitToMain_Click(object sender, EventArgs e)
         {
-            Main.Enabled = true;
+            click = new SoundPlayer(@"click.wav");
+            click.Play();
             Main.Visible = true;
+            Selected.Left = -100;         
             
         }
 
         //gameplay mode
         private void button1player_Click(object sender, EventArgs e)
         {
+            click = new SoundPlayer(@"click.wav");
+            click.Play();
             Player.is1player = true;
             Player.is2player = false;
             Main.Visible=false;
             Score.Visible = true;
             panel1.Visible = false;
-            
         }
         private void button2player_Click(object sender, EventArgs e)
         {
+            click = new SoundPlayer(@"click.wav");
+            click.Play();
             Player.is2player = true;
             Player.is1player = false;
             Main.Visible = false;

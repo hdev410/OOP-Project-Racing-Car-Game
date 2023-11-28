@@ -66,8 +66,11 @@
             this.Selected = new System.Windows.Forms.PictureBox();
             this.chooseyourcar = new System.Windows.Forms.Panel();
             this.Main = new System.Windows.Forms.Panel();
+            this.teleEffect = new System.Windows.Forms.PictureBox();
+            this.MXP = new AxWMPLib.AxWindowsMediaPlayer();
             this.button2player = new System.Windows.Forms.Button();
             this.button1player = new System.Windows.Forms.Button();
+            this.freezeEffect = new System.Windows.Forms.PictureBox();
             this.ExitToMain = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -76,6 +79,7 @@
             this.Exitbutton = new System.Windows.Forms.Button();
             this.Continuebutton = new System.Windows.Forms.Button();
             this.Startbutton = new System.Windows.Forms.Button();
+            this.Youlose = new System.Windows.Forms.Label();
             this.roadside1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Mana2)).BeginInit();
@@ -104,6 +108,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.Selected)).BeginInit();
             this.chooseyourcar.SuspendLayout();
             this.Main.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.teleEffect)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MXP)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.freezeEffect)).BeginInit();
             this.ResumeTable.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -122,11 +129,12 @@
             // Score
             // 
             this.Score.AutoSize = true;
-            this.Score.BackColor = System.Drawing.Color.IndianRed;
-            this.Score.Font = new System.Drawing.Font("Krunch", 13.875F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Score.BackColor = System.Drawing.Color.Transparent;
+            this.Score.Font = new System.Drawing.Font("Krunch", 16.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Score.Image = global::Test.Properties.Resources.Screenshot_2023_11_25_234541;
             this.Score.Location = new System.Drawing.Point(3, 31);
             this.Score.Name = "Score";
-            this.Score.Size = new System.Drawing.Size(181, 34);
+            this.Score.Size = new System.Drawing.Size(213, 38);
             this.Score.TabIndex = 21;
             this.Score.Text = "Score : 0";
             // 
@@ -268,7 +276,7 @@
             // line1
             // 
             this.line1.Image = ((System.Drawing.Image)(resources.GetObject("line1.Image")));
-            this.line1.Location = new System.Drawing.Point(570, 0);
+            this.line1.Location = new System.Drawing.Point(560, 0);
             this.line1.Name = "line1";
             this.line1.Size = new System.Drawing.Size(39, 85);
             this.line1.TabIndex = 9;
@@ -277,7 +285,7 @@
             // line4
             // 
             this.line4.Image = ((System.Drawing.Image)(resources.GetObject("line4.Image")));
-            this.line4.Location = new System.Drawing.Point(570, 600);
+            this.line4.Location = new System.Drawing.Point(560, 600);
             this.line4.Name = "line4";
             this.line4.Size = new System.Drawing.Size(39, 85);
             this.line4.TabIndex = 15;
@@ -286,7 +294,7 @@
             // line3
             // 
             this.line3.Image = ((System.Drawing.Image)(resources.GetObject("line3.Image")));
-            this.line3.Location = new System.Drawing.Point(570, 400);
+            this.line3.Location = new System.Drawing.Point(560, 400);
             this.line3.Name = "line3";
             this.line3.Size = new System.Drawing.Size(39, 85);
             this.line3.TabIndex = 16;
@@ -295,7 +303,7 @@
             // line2
             // 
             this.line2.Image = ((System.Drawing.Image)(resources.GetObject("line2.Image")));
-            this.line2.Location = new System.Drawing.Point(570, 200);
+            this.line2.Location = new System.Drawing.Point(560, 200);
             this.line2.Name = "line2";
             this.line2.Size = new System.Drawing.Size(39, 85);
             this.line2.TabIndex = 17;
@@ -381,7 +389,7 @@
             this.Luckybox2.Image = ((System.Drawing.Image)(resources.GetObject("Luckybox2.Image")));
             this.Luckybox2.Location = new System.Drawing.Point(805, -100);
             this.Luckybox2.Name = "Luckybox2";
-            this.Luckybox2.Size = new System.Drawing.Size(30, 30);
+            this.Luckybox2.Size = new System.Drawing.Size(40, 40);
             this.Luckybox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.Luckybox2.TabIndex = 27;
             this.Luckybox2.TabStop = false;
@@ -392,7 +400,7 @@
             this.Luckybox.Image = ((System.Drawing.Image)(resources.GetObject("Luckybox.Image")));
             this.Luckybox.Location = new System.Drawing.Point(509, -200);
             this.Luckybox.Name = "Luckybox";
-            this.Luckybox.Size = new System.Drawing.Size(30, 30);
+            this.Luckybox.Size = new System.Drawing.Size(40, 40);
             this.Luckybox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.Luckybox.TabIndex = 28;
             this.Luckybox.TabStop = false;
@@ -400,11 +408,12 @@
             // playerwintext
             // 
             this.playerwintext.AutoSize = true;
-            this.playerwintext.BackColor = System.Drawing.Color.IndianRed;
-            this.playerwintext.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.playerwintext.BackColor = System.Drawing.Color.Transparent;
+            this.playerwintext.Font = new System.Drawing.Font("Krunch", 19.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.playerwintext.Image = global::Test.Properties.Resources.Screenshot_2023_11_25_234541;
             this.playerwintext.Location = new System.Drawing.Point(510, 111);
             this.playerwintext.Name = "playerwintext";
-            this.playerwintext.Size = new System.Drawing.Size(152, 55);
+            this.playerwintext.Size = new System.Drawing.Size(163, 47);
             this.playerwintext.TabIndex = 29;
             this.playerwintext.Text = "label1";
             this.playerwintext.Visible = false;
@@ -456,7 +465,7 @@
             // 
             this.Selected.BackColor = System.Drawing.Color.Transparent;
             this.Selected.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.Selected.Location = new System.Drawing.Point(408, 480);
+            this.Selected.Location = new System.Drawing.Point(600, 600);
             this.Selected.Name = "Selected";
             this.Selected.Size = new System.Drawing.Size(103, 144);
             this.Selected.TabIndex = 30;
@@ -484,12 +493,36 @@
             this.Main.BackColor = System.Drawing.Color.ForestGreen;
             this.Main.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Main.BackgroundImage")));
             this.Main.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.Main.Controls.Add(this.teleEffect);
+            this.Main.Controls.Add(this.MXP);
             this.Main.Controls.Add(this.button2player);
             this.Main.Controls.Add(this.button1player);
+            this.Main.Controls.Add(this.freezeEffect);
             this.Main.Location = new System.Drawing.Point(-9, 0);
             this.Main.Name = "Main";
             this.Main.Size = new System.Drawing.Size(1170, 800);
             this.Main.TabIndex = 32;
+            // 
+            // teleEffect
+            // 
+            this.teleEffect.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("teleEffect.BackgroundImage")));
+            this.teleEffect.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.teleEffect.Location = new System.Drawing.Point(182, 455);
+            this.teleEffect.Name = "teleEffect";
+            this.teleEffect.Size = new System.Drawing.Size(130, 130);
+            this.teleEffect.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.teleEffect.TabIndex = 38;
+            this.teleEffect.TabStop = false;
+            this.teleEffect.Visible = false;
+            // 
+            // MXP
+            // 
+            this.MXP.Enabled = true;
+            this.MXP.Location = new System.Drawing.Point(897, 420);
+            this.MXP.Name = "MXP";
+            this.MXP.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("MXP.OcxState")));
+            this.MXP.Size = new System.Drawing.Size(75, 23);
+            this.MXP.TabIndex = 2;
             // 
             // button2player
             // 
@@ -516,6 +549,16 @@
             this.button1player.Text = "1 Player";
             this.button1player.UseVisualStyleBackColor = false;
             this.button1player.Click += new System.EventHandler(this.button1player_Click);
+            // 
+            // freezeEffect
+            // 
+            this.freezeEffect.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("freezeEffect.BackgroundImage")));
+            this.freezeEffect.Location = new System.Drawing.Point(74, -50);
+            this.freezeEffect.Name = "freezeEffect";
+            this.freezeEffect.Size = new System.Drawing.Size(1240, 838);
+            this.freezeEffect.TabIndex = 37;
+            this.freezeEffect.TabStop = false;
+            this.freezeEffect.Visible = false;
             // 
             // ExitToMain
             // 
@@ -608,12 +651,26 @@
             this.Startbutton.Visible = false;
             this.Startbutton.Click += new System.EventHandler(this.Startbutton_Click);
             // 
+            // Youlose
+            // 
+            this.Youlose.AutoSize = true;
+            this.Youlose.BackColor = System.Drawing.Color.Transparent;
+            this.Youlose.Font = new System.Drawing.Font("Krunch", 19.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Youlose.Image = global::Test.Properties.Resources.Screenshot_2023_11_25_234541;
+            this.Youlose.Location = new System.Drawing.Point(529, 175);
+            this.Youlose.Name = "Youlose";
+            this.Youlose.Size = new System.Drawing.Size(255, 47);
+            this.Youlose.TabIndex = 36;
+            this.Youlose.Text = "You Lose";
+            this.Youlose.Visible = false;
+            // 
             // Gameplay
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Black;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.ClientSize = new System.Drawing.Size(1152, 779);
+            this.Controls.Add(this.Youlose);
             this.Controls.Add(this.chooseyourcar);
             this.Controls.Add(this.Startbutton);
             this.Controls.Add(this.playerwintext);
@@ -674,6 +731,9 @@
             this.chooseyourcar.ResumeLayout(false);
             this.chooseyourcar.PerformLayout();
             this.Main.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.teleEffect)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MXP)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.freezeEffect)).EndInit();
             this.ResumeTable.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -728,5 +788,9 @@
         private System.Windows.Forms.Panel Main;
         private System.Windows.Forms.Button button2player;
         private System.Windows.Forms.Button button1player;
+        private System.Windows.Forms.Label Youlose;
+        private AxWMPLib.AxWindowsMediaPlayer MXP;
+        private System.Windows.Forms.PictureBox freezeEffect;
+        private System.Windows.Forms.PictureBox teleEffect;
     }
 }
